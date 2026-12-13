@@ -1,0 +1,19 @@
+# The same destination installed twice. The later entry wins, which is rarely
+# what the author meant when the two sources differ.
+[virtual=x86_64,raw] .bootstrap = {
+    startup-x86_64 -v
+    procnto-smp-instr -v
+}
+
+[+script] .script = {
+    #!/bin/sh
+    display_msg duplicates
+}
+
+/etc/app.conf=conf/app-debug.conf
+/etc/app.conf=conf/app-release.conf
+/proc/boot/startup-x86_64
+/proc/boot/procnto-smp-instr
+/proc/boot/ksh
+/usr/lib/ldqnx-64.so.2=ldqnx-64.so.2
+libc.so

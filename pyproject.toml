@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qnxbuild-lens"
+version = "0.1.0"
+description = "Static analysis for QNX 8.0 mkifs system-image buildfiles"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+authors = [{ name = "Abdelkreem Frahat" }]
+keywords = ["qnx", "mkifs", "buildfile", "embedded", "linter", "static-analysis"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: System :: Operating System Kernels",
+]
+
+[project.scripts]
+qnxbuild-lens = "qnxbuildlens.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/abdelkree5/qnxbuild-lens"
+
+[tool.setuptools]
+packages = ["qnxbuildlens"]

@@ -1,0 +1,14 @@
+# Executables with no runtime linker and no libc: every program fails to load.
+[virtual=x86_64,raw] .bootstrap = {
+    startup-x86_64 -v
+    procnto-smp-instr -v
+}
+
+[+script] .script = {
+    #!/bin/sh
+    display_msg minimal
+}
+
+/proc/boot/startup-x86_64
+/proc/boot/procnto-smp-instr
+/proc/boot/ksh

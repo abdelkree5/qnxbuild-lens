@@ -1,0 +1,17 @@
+# A link whose target nothing in the image provides: mkifs builds it, and the
+# image fails at runtime when something opens the path.
+[virtual=x86_64,raw] .bootstrap = {
+    startup-x86_64 -v
+    procnto-smp-instr -v
+}
+
+[+script] .script = {
+    #!/bin/sh
+    display_msg linking
+}
+
+[type=link] /usr/lib/libfoo.so.2=/usr/lib/libfoo.so.2.1.0
+[type=link] /bin/sh=/proc/boot/ksh
+/proc/boot/ksh
+/usr/lib/ldqnx-64.so.2=ldqnx-64.so.2
+libc.so

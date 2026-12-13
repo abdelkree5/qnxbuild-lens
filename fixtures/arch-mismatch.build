@@ -1,0 +1,16 @@
+# Built for an ARM board, but someone asked the tool for x86_64.
+[virtual=armle-v7,raw] .bootstrap = {
+    startup-imx6x-sabrelite -m -v
+    procnto-smp-instr -v
+}
+
+[+script] .script = {
+    #!/bin/sh
+    display_msg arm board
+}
+
+/proc/boot/startup-imx6x-sabrelite
+/proc/boot/procnto-smp-instr
+/proc/boot/ksh
+/usr/lib/ldqnx.so.2=ldqnx.so.2
+libc.so

@@ -1,0 +1,22 @@
+# The script starts a driver that was never installed into the image.
+# mkifs does not complain; the board boots to a shell and the driver is missing.
+[virtual=x86_64,raw] .bootstrap = {
+    startup-x86_64 -v
+    procnto-smp-instr -v
+}
+
+[+script] .script = {
+    #!/bin/sh
+    devc-ser8250 -e -F -b115200 0x3f8,4 &
+    io-pkt-v6-hc -d e1000 &
+    waitfor /dev/ser1 4
+    reopen
+    display_msg started
+}
+
+/proc/boot/startup-x86_64
+/proc/boot/procnto-smp-instr
+/proc/boot/devc-ser8250
+/proc/boot/ksh
+/usr/lib/ldqnx-64.so.2=ldqnx-64.so.2
+libc.so

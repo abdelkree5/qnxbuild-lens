@@ -1,0 +1,16 @@
+# Every entry here carries an attribute mistake that mkifs accepts silently.
+[virtual=x86_64,raw] .bootstrap = {
+    startup-x86_64 -v
+    procnto-smp-instr -v
+}
+
+[+script] .script = {
+    #!/bin/sh
+    display_msg hello
+}
+
+[perms=0649] /usr/bin/app=app
+[uid=root] /usr/bin/app2=app2
+[moffset=0x100] /usr/bin/data=data
+[ditto=yes] /usr/share=/usr/share
+[perm=0644] /etc/conf=conf

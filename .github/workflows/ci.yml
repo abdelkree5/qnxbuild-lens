@@ -12,7 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ["3.8", "3.10", "3.12"]
+        python-version: ["3.10", "3.12"]
+        # python 3.8 is gone from ubuntu-latest (26.04); keep it on 22.04
+        include:
+          - os: ubuntu-22.04
+            python-version: "3.8"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

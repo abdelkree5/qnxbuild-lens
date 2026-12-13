@@ -152,3 +152,7 @@ python3 -m unittest discover -s tests -v
 ## Licence
 
 MIT. See `LICENSE`.
+
+## Tutorial
+
+A step-by-step walkthrough, from a minimal buildfile to a CI job that fails the pull request: [docs/tutorial.md](docs/tutorial.md).

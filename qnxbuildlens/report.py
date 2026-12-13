@@ -74,14 +74,15 @@ def render_json(
     return json.dumps(payload, indent=2, sort_keys=False)
 
 
-def render_github(diags: List[Diagnostic]) -> str:
+def render_github(diags: List[Diagnostic], path: str = "buildfile") -> str:
     """GitHub Actions annotations, so findings show up on the diff."""
     out: List[str] = []
     for diag in diags:
         level = "error" if diag.severity == "error" else "warning"
         if diag.severity == "info":
             level = "notice"
+        line = diag.line if diag.line else 1
         out.append(
-            f"::{level} file=buildfile,line={diag.line},title={diag.rule}::{diag.message}"
+            f"::{level} file={path},line={line},title={diag.rule}::{diag.message}"
         )
     return "\n".join(out)

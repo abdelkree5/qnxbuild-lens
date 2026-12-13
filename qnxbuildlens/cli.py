@@ -106,7 +106,7 @@ def run(argv: Optional[List[str]] = None) -> int:
     if args.format == "json":
         print(render_json(args.buildfile, diags, summary))
     elif args.format == "github":
-        print(render_github(diags))
+        print(render_github(diags, args.buildfile))
     else:
         print(
             render_text(
